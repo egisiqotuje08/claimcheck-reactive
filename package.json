@@ -1,0 +1,1 @@
+{"dependencies":{"ethers":"^6.13.0"},"description":"AI claim-checking finalized on-chain by a Reactive contract (Base Sepolia + Reactive Lasna)","name":"claimcheck","private":true,"scripts":{"agent":"node agent/agent.mjs","web":"node web/server.mjs"},"type":"module","version":"1.0.0"}
