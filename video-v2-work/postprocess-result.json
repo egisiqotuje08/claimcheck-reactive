@@ -1,0 +1,69 @@
+{
+ "rawDur": 350.24,
+ "finalDur": 83.066667,
+ "sizeMB": 1.5341625213623047,
+ "segs": [
+  {
+   "from": 0,
+   "to": 6,
+   "speed": 1,
+   "label": "title",
+   "budget": 6
+  },
+  {
+   "from": 38.98,
+   "to": 46.97,
+   "speed": 3.1960000000000006,
+   "label": "load",
+   "budget": 2.5
+  },
+  {
+   "from": 46.97,
+   "to": 72.4,
+   "speed": 1.6953333333333338,
+   "label": "tour",
+   "budget": 15
+  },
+  {
+   "from": 72.4,
+   "to": 92.02,
+   "speed": 1.6349999999999991,
+   "label": "typing-submit",
+   "budget": 12
+  },
+  {
+   "from": 92.02,
+   "to": 191.63,
+   "speed": 14.23,
+   "label": "wait-agent",
+   "budget": 7
+  },
+  {
+   "from": 191.63,
+   "to": 206.34,
+   "speed": 1.4710000000000008,
+   "label": "verdict",
+   "budget": 10
+  },
+  {
+   "from": 206.34,
+   "to": 325.67,
+   "speed": 19.888333333333335,
+   "label": "callback-tail",
+   "budget": 6
+  },
+  {
+   "from": 325.67,
+   "to": 350.24,
+   "speed": 1,
+   "label": "finale",
+   "budget": 24.569999999999993
+  }
+ ],
+ "meta": {
+  "newId": 13,
+  "finalStatus": "VerdictPublished",
+  "truthStatus": "VerdictPublished",
+  "reachedRecorded": false
+ }
+}

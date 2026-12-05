@@ -20,22 +20,49 @@ bal() { cast balance "$ADDR" --rpc-url "$1" | awk '{print $1}'; }
 echo "wallet $ADDR"
 echo "sepolia=$(bal $SEPOLIA_RPC) base=$(bal $BASE_RPC) lasna=$(bal $LASNA_RPC)"
 
-# 1) lREACT: swap 0.02 Sepolia ETH -> 2 lREACT if Lasna balance low
+# 1) lREACT: swap to >=0.5 lREACT if Lasna balance low (rate 1 ETH -> 100 lREACT).
+# Registry deploy sends 0.01 ETH as contract funding, so the Base route needs
+# >=0.016 ETH total (0.005 swap + 0.01 registry fund + gas buffer). The Sepolia
+# route only swaps when Base already holds >=0.011 ETH or Sepolia can still
+# bridge 0.06 after the swap (>=0.09 total); otherwise it fails before swapping.
 LASNA_BAL=$(bal $LASNA_RPC)
+SEPOLIA_BAL=$(bal $SEPOLIA_RPC)
+BASE_BAL=$(bal $BASE_RPC)
 if [ "$LASNA_BAL" -lt 500000000000000000 ]; then
-  echo "swapping 0.02 Sepolia ETH -> lREACT"
-  cast send "$FAUCET_SEPOLIA" "request(address)" "$ADDR" --value 0.02ether \
-    --rpc-url "$SEPOLIA_RPC" --private-key "$PK" >/dev/null
-  for i in $(seq 1 20); do sleep 10; B=$(bal $LASNA_RPC); echo "lasna bal $B"; [ "$B" -ge 500000000000000000 ] && break; done
+  if [ "$SEPOLIA_BAL" -ge 21000000000000000 ] && { [ "$BASE_BAL" -ge 11000000000000000 ] || [ "$SEPOLIA_BAL" -ge 90000000000000000 ]; }; then
+    echo "swapping 0.02 Sepolia ETH -> lREACT"
+    cast send "$FAUCET_SEPOLIA" "request(address)" "$ADDR" --value 0.02ether \
+      --rpc-url "$SEPOLIA_RPC" --private-key "$PK" >/dev/null
+  elif [ "$BASE_BAL" -ge 16000000000000000 ]; then
+    echo "swapping 0.005 Base Sepolia ETH -> 0.5 lREACT (keeps >=0.011 Base: 0.01 registry fund + gas)"
+    cast send "$FAUCET_BASE" "request(address)" "$ADDR" --value 0.005ether \
+      --rpc-url "$BASE_RPC" --private-key "$PK" >/dev/null
+  else
+    echo "INSUFFICIENT GAS: sepolia=$SEPOLIA_BAL base=$BASE_BAL lasna=$LASNA_BAL (need Base>=0.016, or Sepolia>=0.021 with Base>=0.011, or Sepolia>=0.09 to swap+bridge)"
+    exit 2
+  fi
+  for i in $(seq 1 40); do sleep 10; B=$(bal $LASNA_RPC); echo "lasna bal $B"; [ "$B" -ge 500000000000000000 ] && break; done
+  LASNA_BAL=$(bal $LASNA_RPC)
+  if [ "$LASNA_BAL" -lt 500000000000000000 ]; then
+    echo "LREACT NOT ARRIVED YET: lasna=$LASNA_BAL (need >=0.5 lREACT); retry next run, nothing deployed"
+    exit 2
+  fi
 fi
 
-# 2) Base Sepolia ETH: bridge 0.05 from Sepolia if Base balance low
+# 2) Base Sepolia ETH: registry deploy needs 0.01 ETH funding + gas, so bridge
+# 0.06 from Sepolia whenever Base holds <0.011 and Sepolia can afford it.
 BASE_BAL=$(bal $BASE_RPC)
-if [ "$BASE_BAL" -lt 20000000000000000 ]; then
-  echo "bridging 0.06 Sepolia ETH -> Base Sepolia (L1StandardBridge)"
-  cast send 0xFBb0621F93B73E953cCa532586E80aD23978c456 "bridgeETHTo(address,uint32,bytes)" "$ADDR" 200000 0x \
-    --value 0.06ether --rpc-url "$SEPOLIA_RPC" --private-key "$PK" >/dev/null
-  for i in $(seq 1 30); do sleep 10; B=$(bal $BASE_RPC); echo "base bal $B"; [ "$B" -ge 20000000000000000 ] && break; done
+SEPOLIA_BAL=$(bal $SEPOLIA_RPC)
+if [ "$BASE_BAL" -lt 11000000000000000 ]; then
+  if [ "$SEPOLIA_BAL" -ge 65000000000000000 ]; then
+    echo "bridging 0.06 Sepolia ETH -> Base Sepolia (L1StandardBridge)"
+    cast send 0xFBb0621F93B73E953cCa532586E80aD23978c456 "bridgeETHTo(address,uint32,bytes)" "$ADDR" 200000 0x \
+      --value 0.06ether --rpc-url "$SEPOLIA_RPC" --private-key "$PK" >/dev/null
+    for i in $(seq 1 30); do sleep 10; B=$(bal $BASE_RPC); echo "base bal $B"; [ "$B" -ge 20000000000000000 ] && break; done
+  else
+    echo "INSUFFICIENT BASE GAS: base=$BASE_BAL sepolia=$SEPOLIA_BAL (need Base>=0.011 for registry fund+gas, or Sepolia>=0.065 to bridge)"
+    exit 2
+  fi
 fi
 
 # 3) Deploy ClaimReactive to Lasna

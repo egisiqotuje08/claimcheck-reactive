@@ -1,0 +1,69 @@
+[0.0s] start {}
+[13.8s] caption {"text":""}
+[37.2s] api_cache_refreshed {"claims":12,"callbacks":5}
+[37.5s] cache_warmed {"warmed":true}
+[39.0s] goto_demo {}
+[45.6s] caption {"text":"Live demo — Base Sepolia + Reactive Lasna"}
+[47.0s] claims_loaded {}
+[49.5s] caption {"text":"Existing V2 claims — finalized and pending verdicts on-chain"}
+[60.0s] caption {"text":"Claim #9 — Supported, finalized by the Reactive callback"}
+[72.4s] caption {"text":"1 · requestCheck on Base Sepolia"}
+[85.5s] submit_clicked {}
+[87.7s] api_cache_refreshed {"claims":12,"callbacks":5}
+[89.5s] claim_requested {"newId":13,"msg":"Claim #13 requested — watch the loop complete below."}
+[92.0s] caption {"text":"2 · ClaimReactive (Lasna) tracks the pending claim"}
+[92.5s] poll {"dom":"Requested","chain":"Requested","verdict":"Unverified"}
+[98.4s] api_cache_refreshed {"claims":13,"callbacks":5}
+[98.4s] poll {"dom":"Requested","chain":"Requested","verdict":"Unverified"}
+[103.9s] poll {"dom":"Requested","chain":"Requested","verdict":"Unverified"}
+[109.2s] poll {"dom":"Requested","chain":"Requested","verdict":"Unverified"}
+[110.7s] api_cache_refreshed {"claims":13,"callbacks":5}
+[114.6s] poll {"dom":"Requested","chain":"Requested","verdict":"Unverified"}
+[119.9s] poll {"dom":"Requested","chain":"Requested","verdict":"Unverified"}
+[122.4s] api_cache_refreshed {"claims":13,"callbacks":5}
+[125.2s] poll {"dom":"Requested","chain":"VerdictPublished","verdict":"Supported"}
+[181.2s] api_cache_refreshed {"claims":13,"callbacks":5}
+[191.6s] caption {"text":"3 · Dual-LLM agent publishes the verdict"}
+[198.3s] caption {"text":"4 · Reactive callback finalizes on-chain"}
+[203.6s] poll {"dom":"VerdictPublished","chain":"VerdictPublished","verdict":"Supported"}
+[206.7s] api_cache_refreshed {"claims":13,"callbacks":5}
+[213.7s] poll {"dom":"VerdictPublished","chain":"VerdictPublished","verdict":"Supported"}
+[225.6s] poll {"dom":"VerdictPublished","chain":"VerdictPublished","verdict":"Supported"}
+[233.3s] api_cache_refreshed {"claims":13,"callbacks":5}
+[245.4s] poll {"dom":"VerdictPublished","chain":"VerdictPublished","verdict":"Supported"}
+[260.8s] poll {"dom":"VerdictPublished","chain":"VerdictPublished","verdict":"Supported"}
+[266.0s] poll {"dom":"VerdictPublished","chain":"VerdictPublished","verdict":"Supported"}
+[267.0s] api_cache_refreshed {"claims":13,"callbacks":5}
+[271.1s] poll {"dom":"VerdictPublished","chain":"VerdictPublished","verdict":"Supported"}
+[272.3s] api_cache_refreshed {"claims":13,"callbacks":5}
+[275.3s] api_cache_refreshed {"claims":13,"callbacks":5}
+[276.4s] poll {"dom":"VerdictPublished","chain":"VerdictPublished","verdict":"Supported"}
+[278.6s] api_cache_refreshed {"claims":13,"callbacks":5}
+[281.9s] api_cache_refreshed {"claims":13,"callbacks":5}
+[285.1s] api_cache_refreshed {"claims":13,"callbacks":5}
+[287.7s] poll {"dom":"VerdictPublished","chain":"VerdictPublished","verdict":"Supported"}
+[288.4s] api_cache_refreshed {"claims":13,"callbacks":5}
+[291.3s] api_cache_refreshed {"claims":13,"callbacks":5}
+[293.1s] poll {"dom":"VerdictPublished","chain":"VerdictPublished","verdict":"Supported"}
+[294.3s] api_cache_refreshed {"claims":13,"callbacks":5}
+[297.7s] api_cache_refreshed {"claims":13,"callbacks":5}
+[298.5s] poll {"dom":"VerdictPublished","chain":"VerdictPublished","verdict":"Supported"}
+[300.7s] api_cache_refreshed {"claims":13,"callbacks":5}
+[304.0s] api_cache_refreshed {"claims":13,"callbacks":5}
+[307.4s] api_cache_refreshed {"claims":13,"callbacks":5}
+[311.9s] poll {"dom":"VerdictPublished","chain":"VerdictPublished","verdict":"Supported"}
+[325.7s] poll {"dom":"VerdictPublished","chain":"VerdictPublished","verdict":"Supported"}
+[325.7s] wait_done {"dom":"VerdictPublished","chain":"VerdictPublished","reachedRecorded":false,"verdictAfterSec":41}
+[325.9s] caption {"text":"4 · Verdict published — Reactive callback pending (system debt pauses delivery)"}
+[332.8s] caption {"text":"Finalized claims prove the callback loop — claim #9 Recorded"}
+[338.5s] caption {"text":"5 · Timeout sweep: claim #1 Expired — agent stopped, verdict never published"}
+[338.5s] stage5 {"has1":true}
+[344.5s] api_cache_refreshed {"claims":13,"callbacks":5}
+[347.1s] caption {"text":"V2 contracts — verify on Basescan"}
+[352.7s] caption {"text":"V2 contracts — verify on Reactscan"}
+[358.8s] caption {"text":"No verdict counts until the Reactive callback lands — claimcheck.xawd.my.id"}
+[363.3s] closing {}
+[374.9s] api_cache_refreshed {"claims":13,"callbacks":5}
+[405.2s] api_cache_refreshed {"claims":13,"callbacks":5}
+DONE {"newId":13,"status":"VerdictPublished","truthStatus":"VerdictPublished","reachedRecorded":false,"dest":"/home/hatch/workspace/reactive-omni/claimcheck/video-v2-work/raw/claimcheck-v2-raw.webm"}
+[454.6s] api_cache_refreshed {"claims":13,"callbacks":5}

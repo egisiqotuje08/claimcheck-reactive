@@ -1,0 +1,414 @@
+{
+ "newId": 13,
+ "finalStatus": "VerdictPublished",
+ "reachedRecorded": false,
+ "truthStatus": "VerdictPublished",
+ "truth": {
+  "status": "VerdictPublished",
+  "verdict": "Supported",
+  "confidenceBps": 8500,
+  "requestedAt": 1796498225,
+  "verdictAt": 1796498261
+ },
+ "rawVideo": "/home/hatch/workspace/reactive-omni/claimcheck/video-v2-work/raw/claimcheck-v2-raw.webm",
+ "log": [
+  {
+   "t": 0,
+   "name": "start"
+  },
+  {
+   "t": 13.79,
+   "name": "caption",
+   "text": ""
+  },
+  {
+   "t": 37.21,
+   "name": "api_cache_refreshed",
+   "claims": 12,
+   "callbacks": 5
+  },
+  {
+   "t": 37.47,
+   "name": "cache_warmed",
+   "warmed": true
+  },
+  {
+   "t": 38.98,
+   "name": "goto_demo"
+  },
+  {
+   "t": 45.6,
+   "name": "caption",
+   "text": "Live demo — Base Sepolia + Reactive Lasna"
+  },
+  {
+   "t": 46.97,
+   "name": "claims_loaded"
+  },
+  {
+   "t": 49.49,
+   "name": "caption",
+   "text": "Existing V2 claims — finalized and pending verdicts on-chain"
+  },
+  {
+   "t": 59.98,
+   "name": "caption",
+   "text": "Claim #9 — Supported, finalized by the Reactive callback"
+  },
+  {
+   "t": 72.4,
+   "name": "caption",
+   "text": "1 · requestCheck on Base Sepolia"
+  },
+  {
+   "t": 85.54,
+   "name": "submit_clicked"
+  },
+  {
+   "t": 87.71,
+   "name": "api_cache_refreshed",
+   "claims": 12,
+   "callbacks": 5
+  },
+  {
+   "t": 89.49,
+   "name": "claim_requested",
+   "newId": 13,
+   "msg": "Claim #13 requested — watch the loop complete below."
+  },
+  {
+   "t": 92.02,
+   "name": "caption",
+   "text": "2 · ClaimReactive (Lasna) tracks the pending claim"
+  },
+  {
+   "t": 92.46,
+   "name": "poll",
+   "dom": "Requested",
+   "chain": "Requested",
+   "verdict": "Unverified"
+  },
+  {
+   "t": 98.38,
+   "name": "api_cache_refreshed",
+   "claims": 13,
+   "callbacks": 5
+  },
+  {
+   "t": 98.4,
+   "name": "poll",
+   "dom": "Requested",
+   "chain": "Requested",
+   "verdict": "Unverified"
+  },
+  {
+   "t": 103.93,
+   "name": "poll",
+   "dom": "Requested",
+   "chain": "Requested",
+   "verdict": "Unverified"
+  },
+  {
+   "t": 109.2,
+   "name": "poll",
+   "dom": "Requested",
+   "chain": "Requested",
+   "verdict": "Unverified"
+  },
+  {
+   "t": 110.72,
+   "name": "api_cache_refreshed",
+   "claims": 13,
+   "callbacks": 5
+  },
+  {
+   "t": 114.62,
+   "name": "poll",
+   "dom": "Requested",
+   "chain": "Requested",
+   "verdict": "Unverified"
+  },
+  {
+   "t": 119.88,
+   "name": "poll",
+   "dom": "Requested",
+   "chain": "Requested",
+   "verdict": "Unverified"
+  },
+  {
+   "t": 122.37,
+   "name": "api_cache_refreshed",
+   "claims": 13,
+   "callbacks": 5
+  },
+  {
+   "t": 125.15,
+   "name": "poll",
+   "dom": "Requested",
+   "chain": "VerdictPublished",
+   "verdict": "Supported"
+  },
+  {
+   "t": 181.18,
+   "name": "api_cache_refreshed",
+   "claims": 13,
+   "callbacks": 5
+  },
+  {
+   "t": 191.63,
+   "name": "caption",
+   "text": "3 · Dual-LLM agent publishes the verdict"
+  },
+  {
+   "t": 198.34,
+   "name": "caption",
+   "text": "4 · Reactive callback finalizes on-chain"
+  },
+  {
+   "t": 203.65,
+   "name": "poll",
+   "dom": "VerdictPublished",
+   "chain": "VerdictPublished",
+   "verdict": "Supported"
+  },
+  {
+   "t": 206.73,
+   "name": "api_cache_refreshed",
+   "claims": 13,
+   "callbacks": 5
+  },
+  {
+   "t": 213.71,
+   "name": "poll",
+   "dom": "VerdictPublished",
+   "chain": "VerdictPublished",
+   "verdict": "Supported"
+  },
+  {
+   "t": 225.6,
+   "name": "poll",
+   "dom": "VerdictPublished",
+   "chain": "VerdictPublished",
+   "verdict": "Supported"
+  },
+  {
+   "t": 233.33,
+   "name": "api_cache_refreshed",
+   "claims": 13,
+   "callbacks": 5
+  },
+  {
+   "t": 245.37,
+   "name": "poll",
+   "dom": "VerdictPublished",
+   "chain": "VerdictPublished",
+   "verdict": "Supported"
+  },
+  {
+   "t": 260.81,
+   "name": "poll",
+   "dom": "VerdictPublished",
+   "chain": "VerdictPublished",
+   "verdict": "Supported"
+  },
+  {
+   "t": 265.98,
+   "name": "poll",
+   "dom": "VerdictPublished",
+   "chain": "VerdictPublished",
+   "verdict": "Supported"
+  },
+  {
+   "t": 266.97,
+   "name": "api_cache_refreshed",
+   "claims": 13,
+   "callbacks": 5
+  },
+  {
+   "t": 271.1,
+   "name": "poll",
+   "dom": "VerdictPublished",
+   "chain": "VerdictPublished",
+   "verdict": "Supported"
+  },
+  {
+   "t": 272.29,
+   "name": "api_cache_refreshed",
+   "claims": 13,
+   "callbacks": 5
+  },
+  {
+   "t": 275.28,
+   "name": "api_cache_refreshed",
+   "claims": 13,
+   "callbacks": 5
+  },
+  {
+   "t": 276.39,
+   "name": "poll",
+   "dom": "VerdictPublished",
+   "chain": "VerdictPublished",
+   "verdict": "Supported"
+  },
+  {
+   "t": 278.56,
+   "name": "api_cache_refreshed",
+   "claims": 13,
+   "callbacks": 5
+  },
+  {
+   "t": 281.94,
+   "name": "api_cache_refreshed",
+   "claims": 13,
+   "callbacks": 5
+  },
+  {
+   "t": 285.1,
+   "name": "api_cache_refreshed",
+   "claims": 13,
+   "callbacks": 5
+  },
+  {
+   "t": 287.65,
+   "name": "poll",
+   "dom": "VerdictPublished",
+   "chain": "VerdictPublished",
+   "verdict": "Supported"
+  },
+  {
+   "t": 288.36,
+   "name": "api_cache_refreshed",
+   "claims": 13,
+   "callbacks": 5
+  },
+  {
+   "t": 291.28,
+   "name": "api_cache_refreshed",
+   "claims": 13,
+   "callbacks": 5
+  },
+  {
+   "t": 293.12,
+   "name": "poll",
+   "dom": "VerdictPublished",
+   "chain": "VerdictPublished",
+   "verdict": "Supported"
+  },
+  {
+   "t": 294.29,
+   "name": "api_cache_refreshed",
+   "claims": 13,
+   "callbacks": 5
+  },
+  {
+   "t": 297.68,
+   "name": "api_cache_refreshed",
+   "claims": 13,
+   "callbacks": 5
+  },
+  {
+   "t": 298.5,
+   "name": "poll",
+   "dom": "VerdictPublished",
+   "chain": "VerdictPublished",
+   "verdict": "Supported"
+  },
+  {
+   "t": 300.7,
+   "name": "api_cache_refreshed",
+   "claims": 13,
+   "callbacks": 5
+  },
+  {
+   "t": 304.02,
+   "name": "api_cache_refreshed",
+   "claims": 13,
+   "callbacks": 5
+  },
+  {
+   "t": 307.39,
+   "name": "api_cache_refreshed",
+   "claims": 13,
+   "callbacks": 5
+  },
+  {
+   "t": 311.87,
+   "name": "poll",
+   "dom": "VerdictPublished",
+   "chain": "VerdictPublished",
+   "verdict": "Supported"
+  },
+  {
+   "t": 325.67,
+   "name": "poll",
+   "dom": "VerdictPublished",
+   "chain": "VerdictPublished",
+   "verdict": "Supported"
+  },
+  {
+   "t": 325.67,
+   "name": "wait_done",
+   "dom": "VerdictPublished",
+   "chain": "VerdictPublished",
+   "reachedRecorded": false,
+   "verdictAfterSec": 41
+  },
+  {
+   "t": 325.87,
+   "name": "caption",
+   "text": "4 · Verdict published — Reactive callback pending (system debt pauses delivery)"
+  },
+  {
+   "t": 332.82,
+   "name": "caption",
+   "text": "Finalized claims prove the callback loop — claim #9 Recorded"
+  },
+  {
+   "t": 338.48,
+   "name": "caption",
+   "text": "5 · Timeout sweep: claim #1 Expired — agent stopped, verdict never published"
+  },
+  {
+   "t": 338.48,
+   "name": "stage5",
+   "has1": true
+  },
+  {
+   "t": 344.52,
+   "name": "api_cache_refreshed",
+   "claims": 13,
+   "callbacks": 5
+  },
+  {
+   "t": 347.14,
+   "name": "caption",
+   "text": "V2 contracts — verify on Basescan"
+  },
+  {
+   "t": 352.74,
+   "name": "caption",
+   "text": "V2 contracts — verify on Reactscan"
+  },
+  {
+   "t": 358.77,
+   "name": "caption",
+   "text": "No verdict counts until the Reactive callback lands — claimcheck.xawd.my.id"
+  },
+  {
+   "t": 363.27,
+   "name": "closing"
+  },
+  {
+   "t": 374.9,
+   "name": "api_cache_refreshed",
+   "claims": 13,
+   "callbacks": 5
+  },
+  {
+   "t": 405.19,
+   "name": "api_cache_refreshed",
+   "claims": 13,
+   "callbacks": 5
+  }
+ ]
+}

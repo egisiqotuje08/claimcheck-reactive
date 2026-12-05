@@ -45,18 +45,30 @@ let claims = existsSync(STORE) ? JSON.parse(readFileSync(STORE, "utf8")) : {};
 const save = () => writeFileSync(STORE, JSON.stringify(claims, null, 1));
 
 const VERDICTS = ["Unverified", "Supported", "Refuted", "InsufficientEvidence"];
-const STATUSES = ["Requested", "VerdictPublished", "Recorded"];
+const STATUSES = ["Requested", "VerdictPublished", "Recorded", "Expired"];
+
+
+async function chunked(contract, filter, fromBlock, prov) {
+  const latest = await prov.getBlockNumber();
+  const out = [];
+  for (let f = fromBlock; f <= latest; f += 190) {
+    const t = Math.min(f + 189, latest);
+    out.push(...await contract.queryFilter(filter, f, t));
+    if (out.length) break;
+  }
+  return out;
+}
 
 async function loopEvidence(id) {
   const out = {};
-  const req = await registry.queryFilter(registry.filters.ClaimCheckRequested(id), START_BLOCK, "latest");
+  const req = await chunked(registry, registry.filters.ClaimCheckRequested(id), START_BLOCK, provider);
   if (req[0]) out.requestTx = req[0].transactionHash;
-  const pub = await registry.queryFilter(registry.filters.VerdictPublished(id), START_BLOCK, "latest");
+  const pub = await chunked(registry, registry.filters.VerdictPublished(id), START_BLOCK, provider);
   if (pub[0]) out.publishTx = pub[0].transactionHash;
-  const rec = await registry.queryFilter(registry.filters.VerdictRecorded(id), START_BLOCK, "latest");
+  const rec = await chunked(registry, registry.filters.VerdictRecorded(id), START_BLOCK, provider);
   if (rec[0]) out.callbackTx = rec[0].transactionHash;
   if (reactive) {
-    const cb = await reactive.queryFilter(reactive.filters.CallbackRequestedForClaim(id), LASNA_START_BLOCK, "latest");
+    const cb = await chunked(reactive, reactive.filters.CallbackRequestedForClaim(id), LASNA_START_BLOCK, lasna);
     if (cb[0]) out.reactiveTx = cb[0].transactionHash;
   }
   return out;

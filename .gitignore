@@ -4,3 +4,7 @@ cache/
 broadcast/
 web/claims.json
 deployments.json
+# secrets — never commit keys or env files
+testnet-wallet.txt
+.env
+*.env

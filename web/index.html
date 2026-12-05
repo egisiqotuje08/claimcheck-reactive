@@ -34,16 +34,26 @@
 <script>
 const BASESCAN = "https://sepolia.basescan.org/tx/";
 const LASNA_SCAN = "https://lasna.reactscan.net/tx/";
+function stageText(c) {
+  if (c.status === "Recorded") return "Loop complete — verdict finalized by the Reactive callback.";
+  if (c.status === "VerdictPublished") return "AI verdict published — waiting for the Lasna react() and callback (typically ~10 s).";
+  const age = c.requestedAt ? Math.max(0, Math.floor(Date.now()/1000) - c.requestedAt) : 0;
+  return `Requested ${age}s ago — waiting for the AI agent to evaluate (typically seconds; this page auto-refreshes every 8 s).`;
+}
 async function refresh() {
   const r = await fetch("/api/claims");
   const d = await r.json();
   const el = document.getElementById("list");
-  el.innerHTML = d.claims.map(c => `
+  const h = d.health;
+  const healthLine = h ? `<div class="card"><div class="meta">Loop health: ${h.loopLive ? "live" : "ATTENTION — debt outstanding"} · Lasna callbacks requested ${d.callbacksRequested} · reactive balance ${h.reactiveBalanceLreact?.toFixed(4)} lREACT (debt ${h.reactiveDebtLreact?.toFixed(4)}) · registry balance ${h.registryBalanceEth?.toFixed(4)} ETH (debt ${h.registryDebtEth?.toFixed(4)})${h.loopLive ? "" : `<br>Unblock in ~2 min (operator): <code>cast send 0x990256131a26fb677b04f76aefe58a9fa72516d9 --value 0.2ether --rpc-url https://lasna-rpc.rnk.dev/ --private-key $PRIVATE_KEY</code> then <code>cast send 0x990256131a26fb677b04f76aefe58a9fa72516d9 "coverDebt()" --rpc-url https://lasna-rpc.rnk.dev/ --private-key $PRIVATE_KEY</code> — full runbook in the README.`}</div></div>` : "";
+  el.innerHTML = healthLine + (d.claims.map(c => `
     <div class="card">
       <div><span class="badge ${c.verdict}">${c.verdict}</span>
       ${c.status === "Recorded" ? "· finalized by Reactive callback" : "· " + c.status}
       ${c.confidenceBps ? "· confidence " + (c.confidenceBps/100).toFixed(1) + "%" : ""}</div>
+      <div class="meta">${stageText(c)}</div>
       <p>${(c.text || "(claim text off-chain)").replace(/</g,"&lt;")}</p>
+      ${c.evidence ? `<div class="meta">AI rationale: ${String(c.evidence.rationale).replace(/</g,"&lt;")}<br>model ${String(c.evidence.model).replace(/</g,"&lt;")} · ${c.evidence.ts} · <a href="${c.evidence.url}" target="_blank">evidence bundle</a> (recompute keccak256 of the bundle JSON to verify the on-chain evidence hash)</div>` : ""}
       <div class="txs">
         ${c.requestTx ? `<a href="${BASESCAN}${c.requestTx}" target="_blank">request tx</a>` : ""}
         ${c.publishTx ? `<a href="${BASESCAN}${c.publishTx}" target="_blank">AI verdict tx</a>` : ""}
@@ -51,7 +61,7 @@ async function refresh() {
         ${c.callbackTx ? `<a href="${BASESCAN}${c.callbackTx}" target="_blank">callback tx</a>` : ""}
       </div>
       <div class="meta">claim #${c.id} · hash ${c.claimHash.slice(0,18)}… · evidence ${String(c.evidenceHash).slice(0,18)}…</div>
-    </div>`).join("") || "<p>No claims yet.</p>";
+    </div>`).join("") || "<p>No claims yet.</p>");
 }
 document.getElementById("go").onclick = async () => {
   const text = document.getElementById("claim").value.trim();

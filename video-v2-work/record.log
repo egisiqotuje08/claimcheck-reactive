@@ -1,0 +1,10 @@
+[0.1s] start {}
+[15.5s] caption {"text":""}
+[320.3s] cache_warmed {"warmed":false}
+[321.8s] goto_demo {}
+[329.1s] caption {"text":"Live demo — Base Sepolia + Reactive Lasna"}
+RECORD FAILED page.waitForFunction: Timeout 120000ms exceeded.
+    at /home/hatch/workspace/reactive-omni/claimcheck/video-v2-work/record-v2.cjs:202:14 {
+  log: [],
+  name: 'TimeoutError'
+}
